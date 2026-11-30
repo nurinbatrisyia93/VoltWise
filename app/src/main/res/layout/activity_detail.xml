@@ -1,0 +1,116 @@
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F3FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="BILL DETAILS"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#54258A"
+            android:gravity="center"
+            android:padding="15dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Billing Month"
+            android:textStyle="bold"
+            android:textColor="#333333"/>
+
+        <Spinner
+            android:id="@+id/spinnerDetailMonth"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:backgroundTint="#7541A8"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Electricity Units (kWh)"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="15dp"/>
+
+        <EditText
+            android:id="@+id/editDetailUnits"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Enter units"
+            android:inputType="number"
+            android:maxLength="4"/>
+
+        <TextView
+            android:id="@+id/textDetailRebate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rebate: 0%"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="15dp"/>
+
+        <SeekBar
+            android:id="@+id/seekDetailRebate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="5"
+            android:progressTint="#7541A8"
+            android:thumbTint="#7541A8"/>
+
+        <TextView
+            android:id="@+id/textDetailTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Charges: RM 0.00"
+            android:textSize="17sp"
+            android:textColor="#333333"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:id="@+id/textDetailFinal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Final Cost: RM 0.00"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="#54258A"
+            android:layout_marginTop="12dp"/>
+
+        <Button
+            android:id="@+id/buttonUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="UPDATE BILL"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#23845B"
+            android:layout_marginTop="25dp"/>
+
+        <Button
+            android:id="@+id/buttonDelete"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="DELETE BILL"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#C0392B"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/buttonDetailBack"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="BACK"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7541A8"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>

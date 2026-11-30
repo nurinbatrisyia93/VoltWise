@@ -1,0 +1,126 @@
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F3FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ABOUT VOLTWISE"
+            android:textColor="#54258A"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="15dp" />
+
+        <ImageView
+            android:id="@+id/imageStudent"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:src="@drawable/profilepic"
+            android:scaleType="centerCrop"
+            android:contentDescription="Student profile picture"
+            android:layout_margin="15dp" />
+
+        <TextView
+            android:id="@+id/textStudentName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nurin Batrisyia binti Mohd Sukuran"
+            android:textColor="#54258A"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/textStudentId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Student ID: 2024413988"
+            android:textColor="#333333"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="5dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Course: ICT602 - Mobile Technology and Development"
+            android:textColor="#333333"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="5dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ABOUT THE APPLICATION"
+            android:textColor="#54258A"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginTop="25dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="VoltWise is an electricity bill estimator application designed to help users calculate their monthly electricity charges based on electricity consumption and rebate percentage."
+            android:textColor="#444444"
+            android:textSize="15sp"
+            android:paddingTop="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HOW TO USE VOLTWISE"
+            android:textColor="#54258A"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginTop="22dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. Open the VoltWise calculator.&#10;&#10;2. Select your billing month.&#10;&#10;3. Enter your electricity consumption between 1 and 1000 kWh.&#10;&#10;4. Select a rebate percentage between 0% and 5% using the slider.&#10;&#10;5. Press Calculate Bill to view your total charges and final cost.&#10;&#10;6. Press Save Bill to store your calculation.&#10;&#10;7. Open Bill History to view previously saved calculations.&#10;&#10;8. Select a saved bill to view, update or delete its information."
+            android:textColor="#444444"
+            android:textSize="15sp"
+            android:paddingTop="10dp" />
+
+        <TextView
+            android:id="@+id/textGithub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Visit VoltWise GitHub Repository"
+            android:textColor="#54258A"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="20dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="© 2026 VoltWise. All Rights Reserved."
+            android:textColor="#777777"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:padding="15dp" />
+
+        <Button
+            android:id="@+id/buttonAboutBack"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="BACK"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7541A8" />
+
+    </LinearLayout>
+</ScrollView>
