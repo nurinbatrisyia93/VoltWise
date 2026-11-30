@@ -43,7 +43,7 @@ public class AboutActivity extends AppCompatActivity {
         // GitHub repository link
         textGithub.setOnClickListener(v -> {
 
-            String githubUrl = "https://github.com/nurinbatrisyia93/VoltWise";
+            String githubUrl = "https://github.com/";
 
             Intent intent = new Intent(
                     Intent.ACTION_VIEW,
