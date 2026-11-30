@@ -1,7 +1,10 @@
 
 package com.example.voltwise;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -9,7 +12,8 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.Intent;
+import android.view.View;
+import android.widget.AdapterView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -54,6 +58,11 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("VoltWise");
+        }
+
+
         dbHelper = new DataHelper(this);
 
         spinnerMonth = findViewById(R.id.spinnerMonth);
@@ -81,6 +90,43 @@ public class MainActivity extends AppCompatActivity {
 
         spinnerMonth.setAdapter(adapter);
 
+        // Invalidate the previous result if the month changes
+        spinnerMonth.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+                        invalidateCalculation();
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        // Invalidate the previous result if units change
+        editUnits.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
+                invalidateCalculation();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        // Rebate slider
         seekRebate.setOnSeekBarChangeListener(
                 new SeekBar.OnSeekBarChangeListener() {
 
@@ -90,9 +136,13 @@ public class MainActivity extends AppCompatActivity {
 
                         rebate = progress;
 
-                        textRebateLabel.setText("Rebate: " + progress + "%");
+                        textRebateLabel.setText(
+                                "Rebate: " + progress + "%"
+                        );
 
-                        calculated = false;
+                        if (fromUser) {
+                            invalidateCalculation();
+                        }
                     }
 
                     @Override
@@ -102,7 +152,8 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onStopTrackingTouch(SeekBar seekBar) {
                     }
-                });
+                }
+        );
 
         buttonCalculate.setOnClickListener(v -> calculateBill());
 
@@ -125,6 +176,22 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void invalidateCalculation() {
+
+        calculated = false;
+
+        totalCharges = 0;
+        finalCost = 0;
+
+        textTotal.setText(
+                "Total Charges: Please recalculate"
+        );
+
+        textFinal.setText(
+                "Final Cost: Please recalculate"
+        );
+    }
+
     private void calculateBill() {
 
         String unitInput = editUnits.getText().toString().trim();
@@ -132,6 +199,7 @@ public class MainActivity extends AppCompatActivity {
         if (unitInput.isEmpty()) {
             editUnits.setError("Please enter electricity units");
             editUnits.requestFocus();
+
             Toast.makeText(this,
                     "Electricity units are required",
                     Toast.LENGTH_SHORT).show();
@@ -142,6 +210,7 @@ public class MainActivity extends AppCompatActivity {
             units = Integer.parseInt(unitInput);
         } catch (NumberFormatException e) {
             editUnits.setError("Please enter a valid number");
+            editUnits.requestFocus();
             return;
         }
 
@@ -154,6 +223,8 @@ public class MainActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT).show();
             return;
         }
+
+        editUnits.setError(null);
 
         selectedMonth = spinnerMonth.getSelectedItem().toString();
 
@@ -189,8 +260,8 @@ public class MainActivity extends AppCompatActivity {
 
         if (!calculated) {
             Toast.makeText(this,
-                    "Please calculate the bill first",
-                    Toast.LENGTH_SHORT).show();
+                    "Please calculate the latest bill before saving",
+                    Toast.LENGTH_LONG).show();
             return;
         }
 

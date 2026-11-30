@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -39,19 +38,26 @@ public class HistoryActivity extends AppCompatActivity {
 
         buttonBack.setOnClickListener(v -> finish());
 
-        listViewBills.setOnItemClickListener((parent, view, position, id) -> {
+        listViewBills.setOnItemClickListener(
+                (parent, view, position, id) -> {
 
-            int selectedId = billIds.get(position);
+                    // Prevent clicking the empty-history message
+                    if (position < 0 || position >= billIds.size()) {
+                        return;
+                    }
 
-            Intent intent = new Intent(
-                    HistoryActivity.this,
-                    DetailActivity.class
-            );
+                    int selectedId = billIds.get(position);
 
-            intent.putExtra("bill_id", selectedId);
+                    Intent intent = new Intent(
+                            HistoryActivity.this,
+                            DetailActivity.class
+                    );
 
-            startActivity(intent);
-        });
+                    intent.putExtra("bill_id", selectedId);
+
+                    startActivity(intent);
+                }
+        );
     }
 
     @Override
@@ -69,37 +75,41 @@ public class HistoryActivity extends AppCompatActivity {
 
         if (cursor != null) {
 
-            while (cursor.moveToNext()) {
+            try {
+                while (cursor.moveToNext()) {
 
-                int id = cursor.getInt(
-                        cursor.getColumnIndexOrThrow(DataHelper.COL_ID)
-                );
+                    int id = cursor.getInt(
+                            cursor.getColumnIndexOrThrow(DataHelper.COL_ID)
+                    );
 
-                String month = cursor.getString(
-                        cursor.getColumnIndexOrThrow(DataHelper.COL_MONTH)
-                );
+                    String month = cursor.getString(
+                            cursor.getColumnIndexOrThrow(DataHelper.COL_MONTH)
+                    );
 
-                double finalCost = cursor.getDouble(
-                        cursor.getColumnIndexOrThrow(DataHelper.COL_FINAL)
-                );
+                    double finalCost = cursor.getDouble(
+                            cursor.getColumnIndexOrThrow(DataHelper.COL_FINAL)
+                    );
 
-                billIds.add(id);
+                    billIds.add(id);
 
-                billList.add(String.format(
-                        Locale.US,
-                        "%s                 RM %.2f",
-                        month,
-                        finalCost
-                ));
+                    // Display month and final cost only
+                    billList.add(String.format(
+                            Locale.US,
+                            "%s                 RM %.2f",
+                            month,
+                            finalCost
+                    ));
+                }
+
+            } finally {
+                cursor.close();
             }
-
-            cursor.close();
         }
 
         if (billList.isEmpty()) {
-
-            billList.add("No saved bills yet. Calculate and save a bill first.");
-
+            billList.add(
+                    "No saved bills yet. Calculate and save a bill first."
+            );
         }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
